@@ -1,0 +1,59 @@
+# ============================================================
+# .htaccess — Seguridad, HTTPS, compresión y caché (Apache).
+# Requiere mod_headers, mod_rewrite, mod_deflate, mod_expires.
+# No afecta la vista local por file://. Verificar tras publicar.
+# ============================================================
+
+# ----- Cabeceras de seguridad -----
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests"
+  # Ocultar cabecera que delata tecnología
+  Header unset X-Powered-By
+</IfModule>
+
+# ----- Forzar HTTPS -----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ----- Compresión -----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/xml image/svg+xml text/plain
+</IfModule>
+
+# ----- Caché -----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType image/jpeg "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType image/avif "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# ----- Sin listado de directorios -----
+Options -Indexes
+
+# ----- Bloquear archivos y carpetas no públicos -----
+# Carpetas de fuente y documentación
+RedirectMatch 404 ^/(src|docs)/
+# Archivos ocultos (dotfiles), salvo .well-known
+<IfModule mod_rewrite.c>
+  RewriteRule (^|/)\.(?!well-known)[^/]* - [F]
+</IfModule>
+# Extensiones no públicas (fuente, mapas, config, respaldos, logs)
+<FilesMatch "(?i)\.(ts|map|json|md|log|bak|old|orig|ini|sh|ps1)$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,45 @@
+/* ============================================================
+   tokens.css — variables de diseño y fuentes propias
+   Paleta REAL de marca (del logo de Sudamin): naranja + gris.
+   ============================================================ */
+
+@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/plexmono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  /* marca */
+  --naranja:#f05a22;      /* naranja Sudamin (del logo) */
+  --naranja-2:#d2491a;    /* hover / presionado */
+  --naranja-10:rgba(240,90,34,.10);
+  --gris:#86888a;         /* gris del logo */
+  --gris-2:#c3c2bd;
+
+  /* texto y superficies claras */
+  --tinta:#202124;
+  --tinta-2:#5b5e63;
+  --papel:#ffffff;
+  --papel-2:#f6f4ef;      /* gris muy claro cálido */
+  --papel-3:#efece4;
+  --linea:#e4e1d9;
+
+  /* superficie oscura (pie / detalles) */
+  --carbon:#1b1c1f;
+  --carbon-2:#26282c;
+  --niebla:#e9e7e2;
+  --niebla-2:#a4a6aa;
+  --linea-carbon:#34363b;
+
+  /* tipografía */
+  --display:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace;
+
+  /* medidas */
+  --maxw:1200px;
+  --radio:10px;
+  --radio-sm:6px;
+  --sombra:0 1px 2px rgba(20,20,20,.04), 0 6px 20px rgba(20,20,20,.06);
+  --sombra-fuerte:0 14px 40px rgba(20,20,20,.16);
+  --sp:clamp(3.5rem, 7vw, 6rem);
+}
