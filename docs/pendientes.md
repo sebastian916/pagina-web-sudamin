@@ -1,6 +1,6 @@
 # Pendientes y `[[CONFIRMAR]]` — Sitio web Sudamin
 
-> Estado: **borrador**. Última actualización: 2026-12-07.
+> Estado: **borrador**. Última actualización: 2026-12-08.
 > Esta lista recoge lo que NO se puede dar por cierto sin que el cliente lo confirme o entregue.
 
 ## ✔ Resuelto en esta versión (con fuente real)
@@ -30,6 +30,37 @@ Se integró un dossier corporativo detallado. Por prudencia **no** se pusieron e
 - **Cifras financieras y nº de empleados:** las fuentes se contradicen (52/94/137/201–500 empleados; ingresos) → no van en una web de marketing.
 - **Origen histórico** ("fundada por exfuncionarios de Amerex S.A.") y el **proceso arbitral** con Refractarios Magnesita: omitidos del sitio por ser sensibles; la historia se contó en positivo (fundación 1990, transferencia tecnológica, alianzas, expansión a Brasil).
 - **Fichas técnicas de producto:** las temperaturas mostradas en `productos.html` son **orientativas** y están marcadas `[[CONFIRMAR]]`; falta la ficha oficial (composición, densidad, T° de servicio) de cada referencia.
+
+## ✔ 2026-12-08 (v3) — Inicio y Empresa como iunge.cl
+
+- **Hero de Inicio**: la foto ya no es fondo; va a la derecha (4:3) con la placa "+30 años", texto y botones a la izquierda sobre fondo oscuro (estructura del hero de iunge.cl).
+- **Empresa** = página de entrada como iunge.cl/empresa ("Quiénes somos" + 2 tarjetas):
+  - `nosotros.html` (nueva, como iunge.cl/nosotros): encabezado oscuro → historia con foto fija al lado → misión / visión y valores → "Hechos relevantes" en línea de tiempo alterna.
+  - `representadas.html` → "Alianzas y Representaciones" (como iunge.cl/licencias-y-representaciones): INTOCAST·MAPEKO·CARBOOX con panel de datos, VisionTIR en banda oscura y alianzas tecnológicas (Magnesita, Reframax, Thermojet).
+- Las marcas van como **texto**, sin logotipos, hasta tener autorización de uso → `[[CONFIRMAR]]`.
+
+## ✔ 2026-12-08 (v2) — Menús y arquitectura idénticos a iunge.cl
+
+- **Menú en todas las páginas** (mismo orden que iunge.cl, sin "Aplicaciones Domésticas"): Inicio · Productos · Aplicaciones Industriales · Información Técnica · Empresa · Preguntas Frecuentes · Contacto + botón Cotización. En móvil, hamburguesa con "Solicitar cotización". iunge.cl no usa submenús desplegables; la réplica tampoco.
+- **Pie igual a iunge.cl**: logo + descripción · Sedes · Contacto · Redes (iunge tiene "Horario": el horario de Sudamin no está confirmado → `[[CONFIRMAR]]`) + barra inferior con © y la misma navegación; "Política de Calidad" se cambió por Política de Datos y Términos (no hay política de calidad publicada de Sudamin → `[[CONFIRMAR]]`).
+- **Servicios y Representadas** ya no están en el menú (iunge no los tiene); siguen enlazadas desde Inicio, Empresa, Productos, Aplicaciones y Preguntas Frecuentes.
+- **Arquitectura de producto como iunge**: `no-conformados.html` → 5 páginas hijas (`concretos-refractarios`, `morteros-refractarios`, `concretos-aislantes`, `masas-de-proyeccion`, `masas-de-reparacion`). Nuevas `informacion-tecnica.html` y `preguntas-frecuentes.html`.
+- Las guías técnicas de iunge son PDF; las de Sudamin están escritas en la propia página hasta tener PDFs.
+
+## ✔ 2026-12-08 — Página "No conformados" (estructura iunge.cl/productos/no-conformados)
+
+- **Nueva `no-conformados.html`**: título numerado (01) con regreso a Productos → intro + lista de fichas técnicas → franja de foto con proceso en 4 pasos → 5 familias en tarjetas → detalle por familia (tablas) → guía de selección → preguntas frecuentes → CTA con teléfono. Solo referencias reales del dossier (SUCRAX, SUCAST, SUDACAST, SUDABOND, SUDAGUN, SUDAJET, SUDAMAG, SUDAMIX). **No se publicaron "apisonables" ni "plásticos"** (existen en iunge, pero no hay referencias de Sudamin que lo respalden) → `[[CONFIRMAR]]` si Sudamin los vende.
+- **Fichas técnicas**: no hay PDFs; los enlaces abren un correo a contato@sudamin.com.co con el asunto escrito. Al recibir los PDF, enlazarlos directamente.
+- **Contraste WCAG AA**: el naranja de marca `#f05a22` da 3.4:1 sobre blanco. Nuevos tokens `--naranja-tx` (#b8400f, texto) y `--naranja-btn` (#cf4616, botones con texto blanco). El naranja de marca se mantiene en bordes, filetes y fondos oscuros.
+- **Formulario de contacto**: ahora sí envía (por el programa de correo del usuario, `mailto`), con honeypot, validación y precarga de la línea (`contacto.html?linea=…`). Sigue pendiente el endpoint en servidor (validación, rate limiting, CAPTCHA) para no depender del cliente de correo.
+- **Cookies**: el aviso solo aparece si se configura `ANALITICA_ID` en `src/app.ts`; la analítica se carga tras aceptar. Al activarla, añadir Google a la CSP.
+- **Corregido en todo el sitio**: `assets/favicon.svg` no existía; enlace `#politica` muerto → `politica-de-datos.html`; nuevas `terminos.html` y `404.html` (+ `ErrorDocument` en `.htaccess`); fotos en WebP con respaldo JPG; fondo difuminado de las franjas (`--img`) nunca cargaba (ruta relativa a `css/`) → rutas absolutas `/assets/…` (en `file://` ese fondo decorativo no se ve; en servidor sí); `.gitignore` estaba en UTF-16 y Git no lo leía (`.env` no quedaba ignorado); imagen Open Graph 1200×630; sitemap actualizado.
+
+### Pendiente nuevo
+- [ ] Revisión jurídica de `politica-de-datos.html` y `terminos.html` (borradores basados en la Ley 1581 de 2012).
+- [ ] CSS/JS sin minificar (hay compresión gzip en `.htaccess`). Minificar en el paso de build cuando se migre a Astro.
+- [ ] Probar en Safari/iOS y Firefox reales; medir con PageSpeed Insights y securityheaders.com tras publicar.
+- [ ] Copias de seguridad y monitoreo de errores (p. ej. Sentry) en el hosting definitivo.
 
 ## A. Bloqueos de entorno (lo decides tú)
 
