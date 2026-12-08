@@ -1,0 +1,7 @@
+# Archivos de trabajo que no deben publicarse en Vercel
+docs/
+src/
+tsconfig.json
+_headers
+.htaccess
+*.md
