@@ -13,6 +13,10 @@
   --naranja:#f05a22;      /* naranja Sudamin (del logo) */
   --naranja-2:#d2491a;    /* hover / presionado */
   --naranja-10:rgba(240,90,34,.10);
+  /* variantes accesibles (WCAG AA 4.5:1): el naranja de marca da 3.4:1 sobre blanco */
+  --naranja-tx:#b8400f;   /* texto naranja sobre blanco/papel (5.6:1 / 5.0:1) */
+  --naranja-btn:#cf4616;  /* fondo de botón con texto blanco (4.6:1) */
+  --naranja-btn-2:#b23a0d;/* hover del botón */
   --gris:#86888a;         /* gris del logo */
   --gris-2:#c3c2bd;
 

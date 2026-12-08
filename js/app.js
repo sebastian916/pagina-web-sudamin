@@ -1,41 +1,47 @@
-/* ============================================================
-   app.js — COMPILADO desde src/app.ts (TypeScript).
-   No editar a mano: edite src/app.ts y recompile con `tsc`.
-   Mejora progresiva, sin librerías. Si el JS no carga, el
-   contenido sigue accesible.
-   ============================================================ */
+"use strict";
 (function () {
     'use strict';
-    /* --- Menú móvil --- */
+    /* --- Menú móvil (hamburguesa) --- */
     const toggle = document.querySelector('.menu-toggle');
-    const menu = document.getElementById('nav');
-    const mq = window.matchMedia('(max-width:920px)');
+    const menu = document.getElementById('mobile-nav');
     if (toggle && menu) {
-        if (mq.matches) { menu.hidden = true; }
+        const cerrar = function () {
+            menu.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+        };
         toggle.addEventListener('click', function () {
-            const oculto = menu.hidden;
-            menu.hidden = !oculto;
-            toggle.setAttribute('aria-expanded', String(oculto));
+            const abrir = menu.hidden;
+            menu.hidden = !abrir;
+            toggle.setAttribute('aria-expanded', String(abrir));
         });
         menu.addEventListener('click', function (e) {
-            const t = e.target;
-            if (t.tagName === 'A' && mq.matches) {
-                menu.hidden = true;
-                toggle.setAttribute('aria-expanded', 'false');
+            if (e.target.tagName === 'A') {
+                cerrar();
             }
         });
-        mq.addEventListener('change', function (e) {
-            menu.hidden = e.matches;
-            if (!e.matches) { toggle.setAttribute('aria-expanded', 'false'); }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menu.hidden) {
+                cerrar();
+                toggle.focus();
+            }
+        });
+        window.matchMedia('(min-width:1101px)').addEventListener('change', function (e) {
+            if (e.matches) {
+                cerrar();
+            }
         });
     }
     /* --- Sombra de cabecera al hacer scroll --- */
-    const head = document.querySelector('.head');
+    const head = document.querySelector('.site-header');
     const topBtn = document.getElementById('top-btn');
     function onScroll() {
         const y = window.scrollY || window.pageYOffset;
-        if (head) { head.classList.toggle('scrolled', y > 8); }
-        if (topBtn) { topBtn.classList.toggle('show', y > 600); }
+        if (head) {
+            head.classList.toggle('scrolled', y > 8);
+        }
+        if (topBtn) {
+            topBtn.classList.toggle('show', y > 600);
+        }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -51,32 +57,134 @@
     triggers.forEach(function (btn) {
         const id = btn.getAttribute('aria-controls');
         const panel = id ? document.getElementById(id) : null;
-        if (!panel) { return; }
+        if (!panel) {
+            return;
+        }
         btn.addEventListener('click', function () {
             const abierto = btn.getAttribute('aria-expanded') === 'true';
             btn.setAttribute('aria-expanded', String(!abierto));
             panel.style.maxHeight = abierto ? '' : (panel.scrollHeight + 'px');
         });
     });
-    /* --- Formulario: NO envía (borrador). Honesto. --- */
+    /* --- Formulario de cotización ---
+       Sitio estático: la solicitud se envía por el cliente de correo del
+       usuario (mailto). Honeypot contra bots y validación nativa. La
+       validación en servidor llega con el endpoint (docs/pendientes.md). */
+    const CORREO = 'contato@sudamin.com.co';
+    const LINEAS = {
+        'no-conformados': 'Refractarios no conformados',
+        'concretos-refractarios': 'Concretos refractarios (SUCRAX / SUCAST)',
+        'morteros-refractarios': 'Morteros refractarios (SUDABOND)',
+        'concretos-aislantes': 'Concreto aislante (SUDACAST I 1200)',
+        'masas-de-proyeccion': 'Masas de proyección (SUDAGUN / SUDAJET)',
+        'masas-de-reparacion': 'Masas básicas y de reparación (SUDAMAG / SUDAMIX)'
+    };
     const form = document.getElementById('form');
     const estado = document.getElementById('estado');
     if (form && estado) {
+        /* Precarga desde ?linea=… (solo valores de la lista; se asigna como texto) */
+        const linea = new URLSearchParams(window.location.search).get('linea');
+        if (linea && Object.prototype.hasOwnProperty.call(LINEAS, linea)) {
+            const tipo = form.elements.namedItem('tipo');
+            const msj = form.elements.namedItem('mensaje');
+            if (tipo) {
+                tipo.value = 'Producto / material refractario';
+            }
+            if (msj && !msj.value) {
+                msj.value = 'Solicito cotización de: ' + LINEAS[linea] + '.\n\nEquipo: \nTemperatura de operación: \nCantidad: ';
+            }
+        }
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            estado.textContent =
-                'Borrador: la solicitud no se envió. El endpoint seguro (validación en servidor, ' +
-                'Turnstile, honeypot, rate limiting y webhook) está pendiente de construcción.';
+            const hp = form.elements.namedItem('sitio_web');
+            if (hp && hp.value) {
+                return;
+            } /* bot: se descarta en silencio */
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                estado.textContent = 'Revise los campos marcados con * antes de enviar.';
+                return;
+            }
+            const v = function (n) {
+                const el = form.elements.namedItem(n);
+                return el ? el.value.trim().slice(0, 2000) : '';
+            };
+            const cuerpo = [
+                'Nombre: ' + v('nombre'),
+                'Empresa: ' + v('empresa'),
+                'Cargo: ' + v('cargo'),
+                'Correo: ' + v('correo'),
+                'Teléfono: ' + v('telefono'),
+                'Ciudad: ' + v('ciudad'),
+                'Industria: ' + v('industria'),
+                'Tipo de solicitud: ' + v('tipo'),
+                '',
+                v('mensaje'),
+                '',
+                'Autorizo el tratamiento de mis datos conforme a la Política de Tratamiento de Datos (Ley 1581 de 2012).'
+            ].join('\n');
+            const asunto = 'Solicitud de cotización - ' + (v('empresa') || v('nombre'));
+            window.location.href = 'mailto:' + CORREO +
+                '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+            estado.textContent = 'Se abrió su programa de correo con la solicitud lista. Pulse "Enviar" allí para ' +
+                'completarla. Si no se abrió, escríbanos a ' + CORREO + '.';
             estado.scrollIntoView({ block: 'nearest' });
         });
     }
-    /* --- Consentimiento de cookies (sin cargar analítica) --- */
+    /* --- Consentimiento de cookies ---
+       El aviso solo aparece si hay analítica configurada (ANALITICA_ID) y el
+       usuario aún no decidió. La analítica se carga únicamente tras aceptar.
+       Al activar GA4, añadir googletagmanager.com y google-analytics.com a la
+       CSP (script-src / connect-src / img-src) en .htaccess y _headers. */
+    const ANALITICA_ID = ''; /* p. ej. 'G-XXXXXXXXXX' */
     const ck = document.getElementById('cookies');
-    function ocultar() { if (ck) { ck.hidden = true; } }
+    function leer() {
+        try {
+            return window.localStorage.getItem('sdm-cookies');
+        }
+        catch (_) {
+            return null;
+        }
+    }
+    function guardar(v) {
+        try {
+            window.localStorage.setItem('sdm-cookies', v);
+        }
+        catch (_) { /* sin almacenamiento */ }
+    }
+    function cargarAnalitica() {
+        if (!ANALITICA_ID) {
+            return;
+        }
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALITICA_ID);
+        document.head.appendChild(s);
+        const w = window;
+        w.dataLayer = w.dataLayer || [];
+        const gtag = function (..._args) { w.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', ANALITICA_ID, { anonymize_ip: true });
+    }
+    const decision = leer();
+    if (ck) {
+        ck.hidden = !ANALITICA_ID || decision !== null;
+    }
+    if (decision === 'si') {
+        cargarAnalitica();
+    }
     const si = document.getElementById('ck-si');
     const no = document.getElementById('ck-no');
-    if (si) { si.addEventListener('click', ocultar); }
-    if (no) { no.addEventListener('click', ocultar); }
+    if (si) {
+        si.addEventListener('click', function () { guardar('si'); if (ck) {
+            ck.hidden = true;
+        } cargarAnalitica(); });
+    }
+    if (no) {
+        no.addEventListener('click', function () { guardar('no'); if (ck) {
+            ck.hidden = true;
+        } });
+    }
     /* --- Tarjetas de doble cara (flip) — industrias --- */
     const flips = document.querySelectorAll('.flip');
     flips.forEach(function (card) {
@@ -109,7 +217,7 @@
         rev.forEach(function (el) {
             el.classList.add('reveal');
             if (el.getBoundingClientRect().top < vh * 0.92) {
-                el.classList.add('is-in');
+                el.classList.add('is-in'); /* ya visible: sin parpadeo */
             }
             else {
                 io.observe(el);
