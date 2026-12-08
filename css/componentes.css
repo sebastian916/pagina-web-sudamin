@@ -537,3 +537,12 @@
 .alianzas{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .alianzas h2{margin:0 0 28px;font-size:clamp(1.6rem,3vw,2.2rem)}
 @media (max-width:860px){.allied-grid,.hwi-inner{grid-template-columns:1fr}}
+
+/* ----- Logos de las marcas representadas ----- */
+.allied-logo-frame.oscuro{flex-direction:column;align-items:center;gap:22px;background:var(--carbon);border-bottom-color:var(--linea-carbon)}
+.allied-logo-frame img{height:46px;width:auto;max-width:100%}
+.hwi-logo img{width:min(100%,320px);height:auto}
+.marca-logo{display:grid;place-items:center;height:96px;margin:-.4rem -.3rem 1rem;padding:18px;background:var(--carbon);border-radius:var(--radio-sm)}
+.marca-logo.claro{background:#fff;border:1px solid var(--linea)}
+.marca-logo img{max-height:44px;width:auto;max-width:100%}
+.marca-logo.claro img{max-height:62px}
