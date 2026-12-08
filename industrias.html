@@ -14,7 +14,9 @@
   <meta property="og:title" content="Aplicaciones industriales — Sudamin">
   <meta property="og:description" content="Aplicaciones de Sudamin por sector: siderurgia, cemento, química, fundiciones, termoeléctricas y vidrio.">
   <meta property="og:url" content="https://www.sudamin.com.co/industrias.html">
-  <meta property="og:image" content="https://www.sudamin.com.co/assets/fotos/equipo-horno.jpg">
+  <meta property="og:image" content="https://www.sudamin.com.co/assets/og-sudamin.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,19 +26,32 @@
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="head"><div class="wrap head-in">
-    <a class="brand" href="index.html" aria-label="Sudamin, inicio"><img src="assets/logo/sudamin-logo.png" alt="Sudamin" width="138" height="42"></a>
-    <button class="btn ghost menu-toggle" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav class="main" id="nav" aria-label="Principal"><ul>
-      <li><a href="empresa.html">Empresa</a></li>
-      <li><a href="productos.html">Productos</a></li>
-      <li><a href="industrias.html" aria-current="page">Aplicaciones</a></li>
-      <li><a href="servicios.html">Servicios</a></li>
-      <li><a href="representadas.html">Representadas</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
-    </ul></nav>
-    <a class="btn primario" href="contacto.html">Solicitar asesoría</a>
-  </div></header>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo" aria-label="Sudamin — inicio"><img src="assets/logo/sudamin-logo.png" alt="Sudamin" width="171" height="52"></a>
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      <a href="index.html" class="nav-link"><span class="nav-word">Inicio</span></a>
+      <a href="productos.html" class="nav-link"><span class="nav-word">Productos</span></a>
+      <a href="industrias.html" class="nav-link active" aria-current="page"><span class="nav-word">Aplicaciones</span><span class="nav-word">Industriales</span></a>
+      <a href="informacion-tecnica.html" class="nav-link"><span class="nav-word">Información</span><span class="nav-word">Técnica</span></a>
+      <a href="empresa.html" class="nav-link"><span class="nav-word">Empresa</span></a>
+      <a href="preguntas-frecuentes.html" class="nav-link"><span class="nav-word">Preguntas</span><span class="nav-word">Frecuentes</span></a>
+      <a href="contacto.html" class="nav-link"><span class="nav-word">Contacto</span></a>
+      <a href="contacto.html#cotizar" class="nav-cta">Cotización</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="nav-mobile" id="mobile-nav" aria-label="Navegación principal" hidden>
+    <a href="index.html" class="nav-mobile-link">Inicio</a>
+    <a href="productos.html" class="nav-mobile-link">Productos</a>
+    <a href="industrias.html" class="nav-mobile-link active" aria-current="page">Aplicaciones Industriales</a>
+    <a href="informacion-tecnica.html" class="nav-mobile-link">Información Técnica</a>
+    <a href="empresa.html" class="nav-mobile-link">Empresa</a>
+    <a href="preguntas-frecuentes.html" class="nav-mobile-link">Preguntas Frecuentes</a>
+    <a href="contacto.html" class="nav-mobile-link">Contacto</a>
+    <a href="contacto.html#cotizar" class="nav-mobile-cta">Solicitar cotización</a>
+  </nav>
+</header>
 
   <main id="contenido">
     <section class="page-hero">
@@ -57,7 +72,7 @@
         </div>
         <div class="apl-tiles">
           <a class="apl-tile" href="#siderurgia">
-            <figure class="apl-tile-fig"><img src="assets/fotos/equipo-horno.jpg" alt="Equipo de Sudamin junto al revestimiento refractario de un horno" width="800" height="1067" loading="lazy"></figure>
+            <figure class="apl-tile-fig"><picture><source srcset="assets/fotos/equipo-horno.webp" type="image/webp"><img src="assets/fotos/equipo-horno.jpg" alt="Equipo de Sudamin junto al revestimiento refractario de un horno" width="800" height="1067" loading="lazy"></picture></figure>
             <div class="apl-tile-body">
               <h3>Siderurgia y acero</h3>
               <p>Hornos de arco eléctrico, cucharas de colada, deltas y reparación en caliente. El mercado de origen de Sudamin.</p>
@@ -65,7 +80,7 @@
             </div>
           </a>
           <a class="apl-tile" href="#cemento">
-            <figure class="apl-tile-fig"><img src="assets/fotos/montaje-contenedor.jpg" alt="Montaje de un contenedor refractario con grúa en una planta" width="800" height="1067" loading="lazy"></figure>
+            <figure class="apl-tile-fig"><picture><source srcset="assets/fotos/montaje-contenedor.webp" type="image/webp"><img src="assets/fotos/montaje-contenedor.jpg" alt="Montaje de un contenedor refractario con grúa en una planta" width="800" height="1067" loading="lazy"></picture></figure>
             <div class="apl-tile-body">
               <h3>Cemento y cal</h3>
               <p>Hornos rotatorios, precalcinadores y enfriadores de clínker, donde dominan la abrasión y el ataque por álcalis.</p>
@@ -73,7 +88,7 @@
             </div>
           </a>
           <a class="apl-tile" href="#quimica">
-            <figure class="apl-tile-fig"><img src="assets/fotos/inspeccion-planta.jpg" alt="Inspección técnica en una planta industrial" width="800" height="1067" loading="lazy"></figure>
+            <figure class="apl-tile-fig"><picture><source srcset="assets/fotos/inspeccion-planta.webp" type="image/webp"><img src="assets/fotos/inspeccion-planta.jpg" alt="Inspección técnica en una planta industrial" width="800" height="1067" loading="lazy"></picture></figure>
             <div class="apl-tile-body">
               <h3>Química y petroquímica</h3>
               <p>Hornos de proceso, reformadores, reactores y calderas, con la eficiencia térmica como prioridad.</p>
@@ -81,7 +96,7 @@
             </div>
           </a>
           <a class="apl-tile" href="#fundiciones">
-            <figure class="apl-tile-fig"><img src="assets/fotos/instalacion-ladrillo.jpg" alt="Instalación de ladrillo refractario en un equipo" width="800" height="1067" loading="lazy"></figure>
+            <figure class="apl-tile-fig"><picture><source srcset="assets/fotos/instalacion-ladrillo.webp" type="image/webp"><img src="assets/fotos/instalacion-ladrillo.jpg" alt="Instalación de ladrillo refractario en un equipo" width="800" height="1067" loading="lazy"></picture></figure>
             <div class="apl-tile-body">
               <h3>Fundiciones</h3>
               <p>Metales ferrosos y no ferrosos: hornos de inducción, cucharas, canales y tratamiento del metal líquido.</p>
@@ -89,7 +104,7 @@
             </div>
           </a>
           <a class="apl-tile" href="#termo-vidrio">
-            <figure class="apl-tile-fig"><img src="assets/fotos/mantenimiento-refractario.jpg" alt="Trabajo de mantenimiento refractario en planta" width="800" height="1067" loading="lazy"></figure>
+            <figure class="apl-tile-fig"><picture><source srcset="assets/fotos/mantenimiento-refractario.webp" type="image/webp"><img src="assets/fotos/mantenimiento-refractario.jpg" alt="Trabajo de mantenimiento refractario en planta" width="800" height="1067" loading="lazy"></picture></figure>
             <div class="apl-tile-body">
               <h3>Termoeléctricas y vidrio</h3>
               <p>Calderas y cámaras de combustión de generación térmica, y hornos de fusión de vidrio.</p>
@@ -97,7 +112,7 @@
             </div>
           </a>
           <a class="apl-tile" href="#ciclo">
-            <figure class="apl-tile-fig"><img src="assets/fotos/demolicion-brokk.jpg" alt="Robot de demolición operado por Sudamin retirando revestimiento refractario" width="800" height="1067" loading="lazy"></figure>
+            <figure class="apl-tile-fig"><picture><source srcset="assets/fotos/demolicion-brokk.webp" type="image/webp"><img src="assets/fotos/demolicion-brokk.jpg" alt="Robot de demolición operado por Sudamin retirando revestimiento refractario" width="800" height="1067" loading="lazy"></picture></figure>
             <div class="apl-tile-body">
               <h3>Ciclo completo de aplicación</h3>
               <p>Diagnóstico, demolición robotizada, suministro, instalación y monitoreo con un solo proveedor.</p>
@@ -157,7 +172,7 @@
             </tbody>
           </table>
         </div>
-        <p style="margin-top:1.5rem;color:var(--tinta-2)"><strong style="color:var(--tinta)">Producto representativo:</strong> <strong style="color:var(--tinta)">SUCAST 45BC</strong> — concreto silicoaluminoso de bajo cemento, tixotrópico, resistente a la abrasión y al ataque por álcalis, con temperatura máxima de trabajo de 1.450 °C. <a href="productos.html#no-moldeados">Ver en Productos →</a></p>
+        <p style="margin-top:1.5rem;color:var(--tinta-2)"><strong style="color:var(--tinta)">Producto representativo:</strong> <strong style="color:var(--tinta)">SUCAST 45BC</strong> — concreto silicoaluminoso de bajo cemento, tixotrópico, resistente a la abrasión y al ataque por álcalis, con temperatura máxima de trabajo de 1.450 °C. <a href="no-conformados.html">Ver en Productos →</a></p>
       </div>
     </section>
 
@@ -182,7 +197,7 @@
             </tbody>
           </table>
         </div>
-        <p style="margin-top:1.5rem;color:var(--tinta-2)"><strong style="color:var(--tinta)">Productos representativos:</strong> <strong style="color:var(--tinta)">SUDACAST I 1200</strong> (concreto aislante, hasta 1.200 °C) para revestimientos de respaldo; y los morteros aluminosos <strong style="color:var(--tinta)">SUDABOND A 50U</strong> (1.500 °C) y <strong style="color:var(--tinta)">A 80U</strong> (1.600 °C) para el asentamiento de ladrillos y la reparación de grietas. <a href="productos.html#no-moldeados">Ver en Productos →</a></p>
+        <p style="margin-top:1.5rem;color:var(--tinta-2)"><strong style="color:var(--tinta)">Productos representativos:</strong> <strong style="color:var(--tinta)">SUDACAST I 1200</strong> (concreto aislante, hasta 1.200 °C) para revestimientos de respaldo; y los morteros aluminosos <strong style="color:var(--tinta)">SUDABOND A 50U</strong> (1.500 °C) y <strong style="color:var(--tinta)">A 80U</strong> (1.600 °C) para el asentamiento de ladrillos y la reparación de grietas. <a href="no-conformados.html">Ver en Productos →</a></p>
       </div>
     </section>
 
@@ -249,7 +264,7 @@
     </section>
 
     <!-- Franja foto -->
-    <section class="foto-banda" style="--img:url('assets/fotos/montaje-contenedor.jpg')" aria-labelledby="fb-aplicaciones">
+    <section class="foto-banda" style="--img:url('/assets/fotos/montaje-contenedor.webp')" aria-labelledby="fb-aplicaciones">
       <div class="wrap foto-banda-in">
         <div class="foto-banda-txt">
           <p class="kicker">En su operación</p>
@@ -257,7 +272,7 @@
           <p>Sudamin moviliza equipos y personal a plantas de distintos sectores industriales, en proyectos nuevos, ampliaciones y reparaciones.</p>
         </div>
         <figure class="foto-banda-fig">
-          <img src="assets/fotos/montaje-contenedor.jpg" alt="Montaje de un contenedor de Sudamin con grúa en una planta industrial" width="800" height="1067" loading="lazy">
+          <picture><source srcset="assets/fotos/montaje-contenedor.webp" type="image/webp"><img src="assets/fotos/montaje-contenedor.jpg" alt="Montaje de un contenedor de Sudamin con grúa en una planta industrial" width="800" height="1067" loading="lazy"></picture>
           <figcaption>Montaje en planta.</figcaption>
         </figure>
       </div>
@@ -274,17 +289,22 @@
     </section>
   </main>
 
-  <footer class="foot"><div class="wrap">
-    <div class="cols">
-      <div><img class="logo" src="assets/logo/sudamin-logo.png" alt="Sudamin" width="132" height="40"><p>Soluciones en refractarios, servicios y materias primas para la industria de América Latina. Desde 1990.</p></div>
-      <div><h4>Empresa</h4><ul><li><a href="empresa.html">Qué hacemos</a></li><li><a href="productos.html">Productos</a></li><li><a href="industrias.html">Aplicaciones</a></li><li><a href="representadas.html">Representadas</a></li></ul></div>
-      <div><h4>Sedes</h4><ul><li>Turbaco – Arjona, Bolívar (Colombia)</li><li>Belo Horizonte (Brasil)</li><li>Línea Boyacá: +57 608 772 4848</li></ul></div>
-      <div><h4>Redes</h4><ul><li><a href="https://www.facebook.com/sudaminsas/" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/sudaminsas/" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/sudaminsas/" rel="noopener">LinkedIn</a></li></ul></div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><img src="assets/logo/sudamin-logo.png" alt="Sudamin" class="footer-logo" width="224" height="68" loading="lazy"><p class="footer-desc">Soluciones en refractarios, servicios y materias primas para la industria de América Latina. Desde 1990.</p></div>
+      <div><div class="footer-label">Sedes</div><p class="footer-text">Km 1, vía Turbaco – Arjona,<br>Bolívar, Colombia.<br><br>Rua Queluzita, 34 – Local 1712,<br>Belo Horizonte, Brasil.</p></div>
+      <div><div class="footer-label">Contacto</div><p class="footer-text footer-text--contact"><a href="mailto:contato@sudamin.com.co">contato@sudamin.com.co</a><br><a href="tel:+573173648330">+57 317 364 8330</a><br><a href="tel:+573182856153">+57 318 285 6153</a><br><a href="tel:+576087724848">+57 608 772 4848</a><br><a href="tel:+553131976430">+55 31 3197 6430</a></p></div>
+      <div><div class="footer-label">Redes</div><div class="footer-redes"><a href="https://www.linkedin.com/company/sudaminsas/" class="footer-red" rel="noopener">LinkedIn ↗</a><a href="https://www.facebook.com/sudaminsas/" class="footer-red" rel="noopener">Facebook ↗</a><a href="https://www.instagram.com/sudaminsas/" class="footer-red" rel="noopener">Instagram ↗</a></div></div>
     </div>
-    <div class="legal">BORRADOR sin validar · El detalle por equipo y los productos representativos se basan en documentación pública de la empresa y en la práctica del sector; parte es orientativa y requiere confirmación. Fotografías de obra aportadas por la empresa.</div>
-  </div></footer>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Sudamin S.A.S.</span>
+      <nav class="footer-nav" aria-label="Navegación secundaria"><a href="index.html">Inicio</a><a href="productos.html">Productos</a><a href="industrias.html">Aplicaciones Industriales</a><a href="informacion-tecnica.html">Información Técnica</a><a href="empresa.html">Empresa</a><a href="preguntas-frecuentes.html">Preguntas Frecuentes</a><a href="contacto.html">Contacto</a><a href="politica-de-datos.html">Política de Datos</a><a href="terminos.html">Términos de Uso</a></nav>
+    </div>
+  </div>
+</footer>
 
-  <aside class="cookies" id="cookies" aria-label="Aviso de cookies"><p>Usamos cookies de analítica solo si usted lo autoriza. Nada de analítica se carga antes de su consentimiento.</p><div class="row"><button class="btn primario" id="ck-si">Aceptar analítica</button><button class="btn ghost" id="ck-no">Solo lo necesario</button></div></aside>
+  <aside class="cookies" id="cookies" aria-label="Aviso de cookies" hidden><p>Usamos cookies de analítica solo si usted lo autoriza. Nada de analítica se carga antes de su consentimiento.</p><div class="row"><button class="btn primario" id="ck-si">Aceptar analítica</button><button class="btn ghost" id="ck-no">Solo lo necesario</button></div></aside>
   <button class="top-btn" id="top-btn" aria-label="Volver arriba"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
   <script src="js/app.js" defer></script>
 </body>

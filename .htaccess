@@ -43,6 +43,9 @@
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
+# ----- Página 404 personalizada -----
+ErrorDocument 404 /404.html
+
 # ----- Sin listado de directorios -----
 Options -Indexes
 
