@@ -1,7 +1,7 @@
 "use strict";
 (function () {
     'use strict';
-    /* --- Menú móvil (hamburguesa) --- */
+    
     const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('mobile-nav');
     if (toggle && menu) {
@@ -31,7 +31,7 @@
             }
         });
     }
-    /* --- Sombra de cabecera al hacer scroll --- */
+    
     const head = document.querySelector('.site-header');
     const topBtn = document.getElementById('top-btn');
     function onScroll() {
@@ -45,14 +45,14 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    /* --- Volver arriba --- */
+    
     if (topBtn) {
         topBtn.addEventListener('click', function () {
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         });
     }
-    /* --- Acordeón de servicios (accesible) --- */
+    
     const triggers = document.querySelectorAll('.acc-trigger');
     triggers.forEach(function (btn) {
         const id = btn.getAttribute('aria-controls');
@@ -66,10 +66,7 @@
             panel.style.maxHeight = abierto ? '' : (panel.scrollHeight + 'px');
         });
     });
-    /* --- Formulario de cotización ---
-       Sitio estático: la solicitud se envía por el cliente de correo del
-       usuario (mailto). Honeypot contra bots y validación nativa. La
-       validación en servidor llega con el endpoint (docs/pendientes.md). */
+    
     const CORREO = 'contato@sudamin.com.co';
     const LINEAS = {
         'no-conformados': 'Refractarios no conformados',
@@ -82,7 +79,7 @@
     const form = document.getElementById('form');
     const estado = document.getElementById('estado');
     if (form && estado) {
-        /* Precarga desde ?linea=… (solo valores de la lista; se asigna como texto) */
+        
         const linea = new URLSearchParams(window.location.search).get('linea');
         if (linea && Object.prototype.hasOwnProperty.call(LINEAS, linea)) {
             const tipo = form.elements.namedItem('tipo');
@@ -99,7 +96,7 @@
             const hp = form.elements.namedItem('sitio_web');
             if (hp && hp.value) {
                 return;
-            } /* bot: se descarta en silencio */
+            } 
             if (!form.checkValidity()) {
                 form.reportValidity();
                 estado.textContent = 'Revise los campos marcados con * antes de enviar.';
@@ -131,12 +128,8 @@
             estado.scrollIntoView({ block: 'nearest' });
         });
     }
-    /* --- Consentimiento de cookies ---
-       El aviso solo aparece si hay analítica configurada (ANALITICA_ID) y el
-       usuario aún no decidió. La analítica se carga únicamente tras aceptar.
-       Al activar GA4, añadir googletagmanager.com y google-analytics.com a la
-       CSP (script-src / connect-src / img-src) en vercel.json y .htaccess. */
-    const ANALITICA_ID = ''; /* p. ej. 'G-XXXXXXXXXX' */
+    
+    const ANALITICA_ID = ''; 
     const ck = document.getElementById('cookies');
     function leer() {
         try {
@@ -150,7 +143,7 @@
         try {
             window.localStorage.setItem('sdm-cookies', v);
         }
-        catch (_) { /* sin almacenamiento */ }
+        catch (_) {  }
     }
     function cargarAnalitica() {
         if (!ANALITICA_ID) {
@@ -185,7 +178,7 @@
             ck.hidden = true;
         } });
     }
-    /* --- Tarjetas de doble cara (flip) — industrias --- */
+    
     const flips = document.querySelectorAll('.flip');
     flips.forEach(function (card) {
         function girar() {
@@ -200,7 +193,7 @@
             }
         });
     });
-    /* --- Animaciones de entrada (scroll + hero) — mejora progresiva --- */
+    
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-anim');
@@ -217,7 +210,7 @@
         rev.forEach(function (el) {
             el.classList.add('reveal');
             if (el.getBoundingClientRect().top < vh * 0.92) {
-                el.classList.add('is-in'); /* ya visible: sin parpadeo */
+                el.classList.add('is-in'); 
             }
             else {
                 io.observe(el);

@@ -1,11 +1,8 @@
-/* ============================================================
-   componentes.css — cabecera, hero, secciones, formulario, pie
-   Tema claro corporativo. Marca naranja + gris.
-   ============================================================ */
+
 
 .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
 
-/* ===== Secciones ===== */
+
 .band{padding:var(--sp) 0}
 .alt{background:var(--papel-2)}
 
@@ -14,7 +11,7 @@
 .destacados h3{margin-bottom:.4rem}
 .destacados p{color:var(--tinta-2);margin:0}
 
-/* servicios: foto real + acordeón interactivo */
+
 .serv-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,3.5rem);align-items:start}
 .serv-foto{position:sticky;top:90px}
 .serv-foto img{width:100%;height:auto;display:block;border-radius:var(--radio);box-shadow:var(--sombra)}
@@ -33,7 +30,7 @@
 .acc-panel .inner{padding:0 0 1.3rem 2.6rem;color:var(--tinta-2);max-width:60ch}
 @media (prefers-reduced-motion: reduce){.acc-panel{transition:none}.acc-trigger .chev{transition:none}}
 
-/* representadas */
+
 .marcas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
 .marca-chip{background:#fff;border:1px solid var(--linea);border-top:3px solid var(--naranja);border-radius:var(--radio);padding:1.5rem 1.4rem;box-shadow:var(--sombra);transition:transform .18s, box-shadow .18s}
 .marca-chip:hover{transform:translateY(-4px);box-shadow:var(--sombra-fuerte)}
@@ -41,12 +38,12 @@
 .marca-chip small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);margin-top:.5rem}
 @media (prefers-reduced-motion: reduce){.marca-chip:hover{transform:none}}
 
-/* misión / visión / valores */
+
 
 .valores{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0}
 .valores li{font-family:var(--mono);font-size:.82rem;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:.45rem 1rem;color:var(--tinta-2)}
 
-/* contacto */
+
 .contacto-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
 .sede{border-top:1px solid var(--linea);padding:1.15rem 0}
 .sede:first-of-type{border-top:0}
@@ -70,13 +67,13 @@
 .consent label{font-weight:400;font-size:.9rem;color:var(--tinta-2)}
 .nota{font-family:var(--mono);font-size:.8rem;color:var(--tinta-2);border:1px solid var(--linea);background:var(--papel-2);padding:.8rem;border-radius:var(--radio-sm);margin-top:1.25rem}
 
-/* ===== Cookies ===== */
+
 .cookies{position:fixed;inset:auto 1rem 1rem 1rem;max-width:580px;margin-inline:auto;background:#fff;border:1px solid var(--linea);border-top:4px solid var(--naranja);border-radius:var(--radio);box-shadow:var(--sombra-fuerte);padding:1.1rem 1.2rem;z-index:80}
 .cookies p{margin:0 0 .85rem;font-size:.92rem}
 .cookies .row{display:flex;gap:.6rem;flex-wrap:wrap}
 .cookies .btn{min-height:44px;padding:.55rem 1.1rem;font-size:.92rem}
 
-/* ===== Responsivo ===== */
+
 @media (max-width:920px){
   .serv-grid,.contacto-grid{grid-template-columns:1fr}
   .destacados,.form-grid{grid-template-columns:1fr}
@@ -90,7 +87,7 @@
   
 }
 
-/* ===== Páginas internas (multipágina) ===== */
+
 .page-hero{background:var(--papel-2);border-bottom:1px solid var(--linea);padding:clamp(2.5rem,5vw,4.2rem) 0}
 .page-hero .crumb{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 .9rem}
 .page-hero .crumb a{color:var(--naranja-tx);text-decoration:none}
@@ -98,16 +95,14 @@
 .page-hero h1{font-size:clamp(2rem,4.5vw,3.3rem);margin:0}
 .page-hero p{margin:1rem 0 0;max-width:62ch;color:var(--tinta-2);font-size:clamp(1.05rem,1.3vw,1.2rem)}
 
-/* banda CTA */
+
 .cta{background:var(--carbon);background-image:radial-gradient(130% 150% at 88% -10%, rgba(240,90,34,.22), rgba(240,90,34,0) 55%);color:#fff;border-top:4px solid var(--naranja)}
 .cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
 .cta h2{color:#fff;max-width:24ch;margin:0}
 
-/* ============================================================
-   Fotos reales de obra — SIEMPRE completas (sin recorte)
-   ============================================================ */
 
-/* Bloque texto + foto completa */
+
+
 .media-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,3.5rem);align-items:center}
 .media-split>.foto{margin:0}
 .media-split>.foto img{max-width:100%;max-height:72vh;width:auto;height:auto;display:block;margin:0 auto;
@@ -115,8 +110,7 @@
 .media-split.rev>.foto{order:-1}
 .media-split>.foto figcaption{font-family:var(--mono);font-size:.74rem;color:var(--tinta-2);text-align:center;margin-top:.7rem}
 
-/* Franja de foto EDITORIAL: texto + foto completa, con fondo esmerilado del color de la propia imagen.
-   Cada <section.foto-banda> define la imagen con style="--img:url('...')" */
+
 .foto-banda{position:relative;overflow:hidden;background:var(--papel-2);
   border-top:3px solid var(--naranja);border-bottom:1px solid var(--linea)}
 .foto-banda::before{content:"";position:absolute;inset:0;z-index:0;
@@ -152,26 +146,23 @@
   .foto-banda::before{will-change:transform}
 }
 
-/* ============================================================
-   Componentes de catálogo — estadísticas, familias de producto,
-   ventajas, sectores, línea de tiempo, pilares, tablas técnicas.
-   ============================================================ */
 
-/* Encabezado de sección con subtítulo y enlace "ver todo" */
+
+
 .sec-head{margin-bottom:2.2rem}
 .sec-head .sec-title{margin:.2rem 0 .7rem;max-width:26ch}
 .sec-head .intro{margin:0;max-width:62ch;color:var(--tinta-2);font-size:clamp(1.05rem,1.3vw,1.2rem)}
 .sec-head .ver-todo{display:inline-block;margin-top:1rem;font-family:var(--mono);font-size:.85rem;font-weight:600;color:var(--naranja-tx);text-decoration:none}
 .sec-head .ver-todo:hover{text-decoration:underline}
 
-/* Tira de estadísticas */
+
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
 .stats .stat{background:#fff;padding:1.9rem 1.3rem;text-align:center}
 .stats .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.6vw,2.9rem);color:var(--naranja-tx);line-height:1;letter-spacing:-.02em}
 .stats .stat span{display:block;margin-top:.55rem;font-family:var(--mono);font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2);line-height:1.4}
 @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
 
-/* Familias de producto (tarjetas con icono) */
+
 .fam{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
 .fam-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:1.8rem 1.6rem;box-shadow:var(--sombra);transition:transform .18s,box-shadow .18s,border-color .18s}
 .fam-card:hover{transform:translateY(-4px);box-shadow:var(--sombra-fuerte);border-color:var(--gris-2)}
@@ -183,7 +174,7 @@
 @media (prefers-reduced-motion: reduce){.fam-card:hover{transform:none}}
 @media (max-width:920px){.fam{grid-template-columns:1fr}}
 
-/* Rejilla de ventajas (6) */
+
 .ventajas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem}
 .ventaja{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:1.6rem 1.5rem;box-shadow:var(--sombra)}
 .ventaja .ic{width:34px;height:34px;color:var(--naranja-tx);margin-bottom:.9rem}
@@ -192,12 +183,12 @@
 @media (max-width:920px){.ventajas{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ventajas{grid-template-columns:1fr}}
 
-/* Sectores (chips) */
+
 .sectores{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.9rem}
 .sectores a{font-family:var(--mono);font-size:.85rem;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:.55rem 1.1rem;color:var(--tinta);text-decoration:none;transition:border-color .18s,color .18s,background .18s}
 .sectores a:hover{border-color:var(--naranja);color:var(--naranja-tx);background:var(--naranja-10)}
 
-/* Tarjetas de industria con imagen (rejilla tipo "Aplicaciones" del ejemplo) */
+
 .apl-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.5rem}
 .apl-tile{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);transition:transform .18s,box-shadow .18s,border-color .18s}
 .apl-tile:hover{transform:translateY(-4px);box-shadow:var(--sombra-fuerte);border-color:var(--gris-2)}
@@ -213,7 +204,7 @@
 @media (max-width:860px){.apl-tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.apl-tiles{grid-template-columns:1fr}}
 
-/* Pilares (3) */
+
 .pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
 .pilar{background:#fff;border:1px solid var(--linea);border-top:3px solid var(--naranja);border-radius:var(--radio);padding:1.7rem 1.6rem;box-shadow:var(--sombra)}
 .pilar .n{font-family:var(--mono);font-size:.78rem;color:var(--naranja-tx)}
@@ -221,7 +212,7 @@
 .pilar p{margin:0;color:var(--tinta-2);font-size:.96rem}
 @media (max-width:920px){.pilares{grid-template-columns:1fr}}
 
-/* Tabla técnica */
+
 .tabla-wrap{overflow-x:auto;margin-top:1.5rem;border:1px solid var(--linea);border-radius:var(--radio)}
 .tabla{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 .tabla caption{text-align:left;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--naranja-tx);padding:.9rem 1rem;border-bottom:1px solid var(--linea);background:#fff}
@@ -232,25 +223,22 @@
 .tabla .ref{font-weight:700;color:var(--tinta);white-space:nowrap}
 .tabla .tmax{font-family:var(--mono);color:var(--naranja-tx);white-space:nowrap}
 
-/* Nota / aviso tenue */
+
 .aviso{margin-top:1.6rem;font-family:var(--mono);font-size:.8rem;line-height:1.6;color:var(--tinta-2);border-left:3px solid var(--linea);padding:.3rem 0 .3rem 1rem;max-width:70ch}
 
-/* CTA con teléfono */
+
 .cta .cta-side{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
 .cta .cta-tel{font-family:var(--mono);color:rgba(255,255,255,.92);text-decoration:none;font-size:1rem}
 .cta .cta-tel:hover{color:var(--naranja)}
 
-/* Sobre fondos oscuros el naranja de marca sí cumple contraste (5:1 sobre carbón) */
+
 .cta .kicker{color:var(--naranja)}
 
-/* ============================================================
-   Arquitectura de navegación y páginas de línea — réplica de la
-   estructura de iunge.cl con la marca Sudamin.
-   ============================================================ */
+
 :root{--pad-x:clamp(20px,5vw,48px);--pad-section:clamp(56px,8vw,104px);--pad-hero-int:clamp(48px,6vw,80px);--radio-card:14px;--radio-btn:9px;--container:1280px}
 .container{max-width:var(--container);width:100%;padding-left:var(--pad-x);padding-right:var(--pad-x);margin:0 auto}
 
-/* ----- Cabecera ----- */
+
 .site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);transition:box-shadow .2s}
 .site-header.scrolled{box-shadow:0 4px 18px rgba(20,20,20,.08)}
 .header-inner{max-width:var(--container);margin:0 auto;padding:14px var(--pad-x);display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -272,14 +260,14 @@
 @media (max-width:1100px){.nav-desktop{display:none}.menu-toggle{display:flex}}
 @media (min-width:1101px){.nav-mobile{display:none!important}}
 
-/* ----- Título de página (hero interior) ----- */
+
 .page-hero .volver{display:inline-block;margin-bottom:24px;font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--tinta-2);text-decoration:none;transition:color .15s}
 .page-hero .volver:hover{color:var(--naranja-tx)}
 .page-hero h1{max-width:20ch;letter-spacing:-.025em;line-height:1.04}
 .page-hero .fam-intro{margin:20px 0 0;max-width:60ch;font-size:1.15rem;line-height:1.6;color:var(--tinta-2)}
 .kicker-ph{margin:0 0 16px;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--naranja-tx)}
 
-/* ----- Bloque oscuro de la línea (texto + fichas + imagen) ----- */
+
 .linea{background:var(--carbon);color:#fff}
 .linea-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,4vw,56px);padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .linea-kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px}
@@ -301,7 +289,7 @@
 .link-info:hover{color:#fff}
 @media (max-width:860px){.linea-grid{grid-template-columns:1fr}}
 
-/* ----- Familias hijas ----- */
+
 .hijas{background:#fff}
 .hijas>.container{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .hijas-kicker{margin-bottom:12px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--naranja-tx)}
@@ -315,7 +303,7 @@
 .hija-link{margin-top:auto;font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--naranja-tx)}
 @media (prefers-reduced-motion: reduce){.hija-card:hover{transform:none}}
 
-/* ----- Banda de cotización ----- */
+
 .cta-band{background:var(--naranja-btn);color:#fff}
 .cta-inner{max-width:var(--container);margin:0 auto;padding:clamp(48px,6vw,76px) var(--pad-x);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;gap:28px}
 .cta-band h2{margin:0 0 12px;color:#fff;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.05}
@@ -327,7 +315,7 @@
 .btn-cta.tel{color:#fff;border:1px solid rgba(255,255,255,.7)}
 .btn-cta.tel:hover{border-color:#fff;background:rgba(255,255,255,.12);color:#fff}
 
-/* ----- Página de familia ----- */
+
 .fam-body{background:#fff}
 .fam-grid{display:grid;grid-template-columns:1.4fr 1fr;align-items:start;gap:clamp(32px,5vw,72px);padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .fam-p{margin:0 0 18px;color:var(--tinta-2);font-size:1.05rem;line-height:1.7}
@@ -346,7 +334,7 @@
 .fam-cta .fam-ficha:hover{color:#fff}
 @media (max-width:760px){.fam-grid{grid-template-columns:1fr}.fam-cta{position:static}}
 
-/* ----- Información técnica ----- */
+
 .bloque{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .bloque-kicker{margin-bottom:24px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--naranja-tx)}
 .bloque-kicker.light{color:var(--naranja)}
@@ -371,7 +359,7 @@
 @media (max-width:860px){.grupo{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.guia:hover{transform:none}}
 
-/* ----- Preguntas frecuentes ----- */
+
 .faq{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .faq-lista{max-width:900px;border-top:1px solid var(--linea)}
 .faq-item{border-bottom:1px solid var(--linea)}
@@ -386,7 +374,7 @@
 .faq-respuesta{margin:0;padding:0 2px 24px;max-width:72ch;color:var(--tinta-2);line-height:1.7}
 @media (prefers-reduced-motion: reduce){.faq-icono::before,.faq-icono::after{transition:none}}
 
-/* ----- Pie ----- */
+
 .site-footer{background:var(--carbon);color:#fff;border-top:4px solid var(--naranja)}
 .footer-inner{max-width:var(--container);margin:0 auto;padding:clamp(48px,6vw,72px) var(--pad-x)}
 .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px}
@@ -406,7 +394,7 @@
 .footer-nav a{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--niebla-2);text-decoration:none}
 .footer-nav a:hover{color:#fff}
 
-/* ----- Legales, 404 y honeypot ----- */
+
 .legal-doc{max-width:760px}
 .legal-doc h2{font-size:clamp(1.3rem,2.2vw,1.6rem);margin:2.2rem 0 .8rem}
 .legal-doc ul{padding-left:1.2rem;margin:0 0 1em}
@@ -414,15 +402,12 @@
 .legal-doc p{color:var(--tinta-2)}
 .e404{min-height:45vh;display:grid;align-content:center}
 .hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
-/* Las columnas de grid no deben crecer con la tabla: la tabla hace scroll dentro de .tabla-wrap */
+
 .fam-col,.grupo-body,.grupo-head{min-width:0}
 
-/* ============================================================
-   Inicio (hero con imagen al lado) y sección Empresa
-   — misma estructura que iunge.cl / iunge.cl/empresa
-   ============================================================ */
 
-/* ----- Hero de inicio: texto + imagen a un lado ----- */
+
+
 .hero-iu{background:var(--carbon);color:#fff;border-bottom:4px solid var(--naranja)}
 .hero-iu-inner{max-width:var(--container);margin:0 auto;padding:var(--pad-section) var(--pad-x);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(36px,5vw,64px)}
 .hero-iu .kicker-dark{margin:0 0 22px;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--naranja)}
@@ -444,7 +429,7 @@
   .hero-iu-copy,.hero-iu-media{animation:subeEntra .6s cubic-bezier(.2,.7,.2,1) both}
 }
 
-/* ----- Empresa: tarjetas de entrada ----- */
+
 .tarjetas-wrap{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .tarjetas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2vw,24px)}
 .tarjeta{display:flex;flex-direction:column;gap:12px;padding:clamp(28px,3vw,40px);background:#fff;border:1px solid var(--linea);border-radius:var(--radio-card);text-decoration:none;transition:transform .15s,border-color .15s}
@@ -455,7 +440,7 @@
 .tarjeta-link{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--naranja-tx)}
 @media (prefers-reduced-motion: reduce){.tarjeta:hover{transform:none}}
 
-/* ----- Encabezado oscuro de subpáginas (Nosotros, Alianzas) ----- */
+
 .hero-int{background:var(--carbon);color:#fff}
 .hero-int .container{padding-top:clamp(52px,7vw,96px);padding-bottom:clamp(52px,7vw,96px)}
 .hero-int .volver{display:inline-block;margin-bottom:24px;font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--niebla-2);text-decoration:none}
@@ -465,7 +450,7 @@
 .hero-int p.bajada{margin:0;max-width:62ch;color:var(--niebla);font-size:1.15rem;line-height:1.6}
 .kicker-l{margin:0 0 16px;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--naranja-tx)}
 
-/* ----- Nosotros: historia ----- */
+
 .historia{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .historia-grid{display:grid;grid-template-columns:1.4fr 1fr;align-items:start;gap:clamp(28px,4vw,56px)}
 .historia-texto p{margin:0 0 16px;max-width:none;color:var(--tinta-2);font-size:1.05rem;line-height:1.7}
@@ -478,7 +463,7 @@
 .historia-cap-text{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tinta-2)}
 @media (max-width:860px){.historia-grid{grid-template-columns:1fr}.historia-media{position:static}}
 
-/* ----- Nosotros: misión y visión ----- */
+
 .mision{background:var(--papel-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .mision-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(28px,4vw,48px);padding-top:var(--pad-hero-int);padding-bottom:var(--pad-hero-int)}
 .mision-inner+.mision-inner{border-top:1px solid var(--linea)}
@@ -488,7 +473,7 @@
 .mision-texto p{margin:0 0 1em;max-width:none}
 .mision-texto .valores{margin-top:.4rem}
 
-/* ----- Nosotros: hechos relevantes (línea de tiempo alterna) ----- */
+
 .hechos{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .hechos h2{margin:0 0 clamp(36px,4vw,52px);max-width:18ch;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05}
 .hitos{position:relative;padding:4px 0}
@@ -514,7 +499,7 @@
   .hito-card{width:100%}
 }
 
-/* ----- Alianzas y representaciones ----- */
+
 .allied{padding-top:var(--pad-section);padding-bottom:var(--pad-section)}
 .allied-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,72px)}
 .seccion-kicker{margin-bottom:14px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--naranja-tx)}
@@ -538,7 +523,7 @@
 .alianzas h2{margin:0 0 28px;font-size:clamp(1.6rem,3vw,2.2rem)}
 @media (max-width:860px){.allied-grid,.hwi-inner{grid-template-columns:1fr}}
 
-/* ----- Logos de las marcas representadas ----- */
+
 .allied-logo-frame.oscuro{flex-direction:column;align-items:center;gap:22px;background:var(--carbon);border-bottom-color:var(--linea-carbon)}
 .allied-logo-frame img{height:46px;width:auto;max-width:100%}
 .hwi-logo img{width:min(100%,320px);height:auto}
