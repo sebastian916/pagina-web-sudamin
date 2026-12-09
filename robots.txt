@@ -1,7 +1,7 @@
 # robots.txt — Sudamin
 # Sitio público indexable. Las carpetas de fuente y documentación
 # no son contenido y se excluyen del rastreo (su bloqueo real lo
-# aplican las cabeceras del servidor: ver _headers / .htaccess).
+# aplican .vercelignore en Vercel y .htaccess en Apache).
 
 User-agent: *
 Allow: /
