@@ -205,16 +205,81 @@
                     io.unobserve(en.target);
                 }
             });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        const rev = document.querySelectorAll('.band > .wrap, .foto-banda-in');
-        rev.forEach(function (el) {
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+        const GRIDS = '.stats,.fam,.ventajas,.sectores,.marcas,.destacados,' +
+            '.tarjetas-grid,.serv-grid,.hijas-grid,.hijas,.guias-grid,.hitos,' +
+            '.facts-grid,.descargas-grid,.apl-tiles,.allied-grid,.fichas,' +
+            '.historia-grid,.media-split,.usos-list';
+        const revelar = function (el, i) {
+            if (el.classList.contains('reveal')) {
+                return;
+            }
             el.classList.add('reveal');
-            if (el.getBoundingClientRect().top < vh * 0.92) {
-                el.classList.add('is-in'); 
+            if (i > 0) {
+                el.style.setProperty('--d', String(Math.min(i, 6) * 55));
+            }
+            if (el.getBoundingClientRect().top < vh * 0.9) {
+                el.classList.add('is-in');
             }
             else {
                 io.observe(el);
             }
+        };
+
+        document.querySelectorAll(GRIDS).forEach(function (grid) {
+            Array.from(grid.children).forEach(function (tarjeta, i) {
+                revelar(tarjeta, i);
+            });
         });
+
+        const grupos = document.querySelectorAll('.band > .wrap, .foto-banda-in');
+        grupos.forEach(function (wrap) {
+            Array.from(wrap.children).forEach(function (hijo) {
+                if (!hijo.matches(GRIDS)) {
+                    revelar(hijo, 0);
+                }
+            });
+        });
+
+        const cifras = document.querySelectorAll('.stats .stat b, .hero-badge-num');
+        if (cifras.length) {
+            const animarCifra = function (el) {
+                const fin = parseInt(el.getAttribute('data-num') || '0', 10);
+                const pre = el.getAttribute('data-pre') || '';
+                const post = el.getAttribute('data-post') || '';
+                const dur = 1100;
+                const t0 = performance.now();
+                const paso = function (ahora) {
+                    const p = Math.min((ahora - t0) / dur, 1);
+                    const e = 1 - Math.pow(1 - p, 3);
+                    el.textContent = pre + String(Math.round(e * fin)) + post;
+                    if (p < 1) {
+                        window.requestAnimationFrame(paso);
+                    }
+                };
+                window.requestAnimationFrame(paso);
+            };
+            const ioNum = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) {
+                        animarCifra(en.target);
+                        ioNum.unobserve(en.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            cifras.forEach(function (el) {
+                const txt = (el.textContent || '').trim();
+                const m = txt.match(/^(\D*)(\d+)(\D*)$/);
+                if (!m) {
+                    return;
+                }
+                el.setAttribute('data-pre', m[1]);
+                el.setAttribute('data-num', m[2]);
+                el.setAttribute('data-post', m[3]);
+                el.textContent = m[1] + '0' + m[3];
+                ioNum.observe(el);
+            });
+        }
     }
 })();

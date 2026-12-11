@@ -426,7 +426,12 @@
 .hero-badge-label{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
 @media (max-width:860px){.hero-iu-inner{grid-template-columns:1fr}.hero-iu-media{margin-bottom:24px}}
 @media (prefers-reduced-motion: no-preference){
-  .hero-iu-copy,.hero-iu-media{animation:subeEntra .6s cubic-bezier(.2,.7,.2,1) both}
+  .hero-iu-copy>*{animation:subeEntra .62s cubic-bezier(.2,.7,.2,1) both}
+  .hero-iu-copy>.kicker-dark{animation-delay:.04s}
+  .hero-iu-copy>h1{animation-delay:.12s}
+  .hero-iu-copy>p:not(.kicker-dark){animation-delay:.22s}
+  .hero-iu-copy>.hero-iu-actions{animation-delay:.32s}
+  .hero-iu-media{animation:subeEntra .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:.16s}
 }
 
 
