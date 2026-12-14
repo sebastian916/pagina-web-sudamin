@@ -1,6 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/empresa.html", "destination": "/empresa", "permanent": true },
+    { "source": "/productos.html", "destination": "/productos", "permanent": true },
+    { "source": "/industrias.html", "destination": "/aplicaciones", "permanent": true },
+    { "source": "/servicios.html", "destination": "/servicios", "permanent": true },
+    { "source": "/informacion-tecnica.html", "destination": "/informacion-tecnica", "permanent": true },
+    { "source": "/contacto.html", "destination": "/contacto", "permanent": true },
+    { "source": "/nosotros.html", "destination": "/empresa/nosotros.html", "permanent": true },
+    { "source": "/representadas.html", "destination": "/empresa/representadas.html", "permanent": true },
+    { "source": "/preguntas-frecuentes.html", "destination": "/soporte/preguntas-frecuentes.html", "permanent": true },
+    { "source": "/politica-de-datos.html", "destination": "/legal/politica-de-datos.html", "permanent": true },
+    { "source": "/terminos.html", "destination": "/legal/terminos.html", "permanent": true },
+    { "source": "/no-conformados.html", "destination": "/productos/no-conformados.html", "permanent": true },
+    { "source": "/concretos-refractarios.html", "destination": "/productos/concretos-refractarios.html", "permanent": true },
+    { "source": "/concretos-aislantes.html", "destination": "/productos/concretos-aislantes.html", "permanent": true },
+    { "source": "/morteros-refractarios.html", "destination": "/productos/morteros-refractarios.html", "permanent": true },
+    { "source": "/masas-de-proyeccion.html", "destination": "/productos/masas-de-proyeccion.html", "permanent": true },
+    { "source": "/masas-de-reparacion.html", "destination": "/productos/masas-de-reparacion.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
