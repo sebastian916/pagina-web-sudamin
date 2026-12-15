@@ -12,8 +12,11 @@
   Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()"
   Header always set X-Frame-Options "DENY"
   Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Reporting-Endpoints "csp-endpoint=\"https://www.sudamin.com.co/api/csp-report\""
   # NOTA: mantener esta CSP sincronizada con la de vercel.json (host de producción).
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; report-to csp-endpoint; upgrade-insecure-requests"
   # Ocultar cabecera que delata tecnología
   Header unset X-Powered-By
 </IfModule>
