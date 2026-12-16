@@ -122,8 +122,11 @@
   /* --- Consentimiento de cookies ---
      El aviso solo aparece si hay analítica configurada (ANALITICA_ID) y el
      usuario aún no decidió. La analítica se carga únicamente tras aceptar.
-     Al activar GA4, añadir googletagmanager.com y google-analytics.com a la
-     CSP (script-src / connect-src / img-src) en vercel.json y .htaccess. */
+     Al activar Google Tag Manager / GA4 hay que añadir sus orígenes a la
+     CSP en los TRES lugares (vercel.json, .htaccess y el <meta> de cada .html):
+       script-src             https://www.googletagmanager.com
+       img-src / connect-src  https://*.google-analytics.com https://*.googletagmanager.com
+     Sin esos orígenes, la CSP bloquea el script y las balizas. Analítica NO activa. */
   const ANALITICA_ID = '';                          /* p. ej. 'G-XXXXXXXXXX' */
   const ck = document.getElementById('cookies');
   function leer(): string | null {

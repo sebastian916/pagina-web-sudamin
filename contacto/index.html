@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; style-src-elem 'self'; script-src 'self'; connect-src 'self'; form-action 'self'">
   <title>Contacto — Sudamin</title>
   <meta name="description" content="Contacte a Sudamin: sedes en Turbaco (Bolívar, Colombia) y Belo Horizonte (Brasil). Solicite una asesoría técnica para su proceso.">
   <link rel="canonical" href="https://www.sudamin.com.co/contacto">
@@ -62,7 +63,7 @@
       </div>
     </section>
 
-    <section class="foto-banda rev" style="--img:url('/assets/fotos/equipo-internacional.webp')" aria-labelledby="fb-contacto">
+    <section class="foto-banda rev foto-banda--equipo-internacional" aria-labelledby="fb-contacto">
       <div class="wrap foto-banda-in">
         <div class="foto-banda-txt">
           <p class="kicker">El equipo</p>
@@ -97,7 +98,7 @@
             </div>
             <div class="sede">
               <h3>Redes</h3>
-              <p><a href="https://www.facebook.com/sudaminsas/" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/sudaminsas/" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/sudaminsas/" rel="noopener">LinkedIn</a></p>
+              <p><a href="https://www.facebook.com/sudaminsas/" rel="noopener noreferrer">Facebook</a> · <a href="https://www.instagram.com/sudaminsas/" rel="noopener noreferrer">Instagram</a> · <a href="https://www.linkedin.com/company/sudaminsas/" rel="noopener noreferrer">LinkedIn</a></p>
             </div>
           </div>
 
@@ -119,7 +120,7 @@
                 <div class="field full"><label for="mensaje">Mensaje (equipo, temperatura de operación, cantidades) <span class="req" aria-hidden="true">*</span></label><textarea id="mensaje" name="mensaje" required></textarea></div>
                 <div class="field full"><div class="consent"><input id="auth" name="auth" type="checkbox" required><label for="auth">Autorizo el tratamiento de mis datos personales conforme a la <a href="/legal/politica-de-datos.html">Política de Tratamiento de Datos</a> (Ley 1581 de 2012). <span class="req" aria-hidden="true">*</span></label></div></div>
               </div>
-              <div style="margin-top:1.3rem"><button class="btn primario" type="submit">Enviar solicitud <span class="flecha" aria-hidden="true">→</span></button></div>
+              <div class="mt-13"><button class="btn primario" type="submit">Enviar solicitud <span class="flecha" aria-hidden="true">→</span></button></div>
               <p class="nota" role="status" aria-live="polite" id="estado">Al enviar se abrirá su programa de correo con la solicitud lista para <a href="mailto:contato@sudamin.com.co">contato@sudamin.com.co</a>.</p>
             </form>
           </div>
@@ -134,7 +135,7 @@
       <div><img src="/assets/logo/sudamin-logo.svg" alt="Sudamin" class="footer-logo" width="224" height="88" loading="lazy"><p class="footer-desc">Soluciones en refractarios, servicios y materias primas para la industria de América Latina. Desde 1990.</p></div>
       <div><div class="footer-label">Sedes</div><p class="footer-text">Km 1, vía Turbaco – Arjona,<br>Bolívar, Colombia.<br><br>Rua Queluzita, 34 – Local 1712,<br>Belo Horizonte, Brasil.</p></div>
       <div><div class="footer-label">Contacto</div><p class="footer-text footer-text--contact"><a href="mailto:contato@sudamin.com.co">contato@sudamin.com.co</a><br><a href="tel:+573173648330">+57 317 364 8330</a><br><a href="tel:+573182856153">+57 318 285 6153</a><br><a href="tel:+576087724848">+57 608 772 4848</a><br><a href="tel:+553131976430">+55 31 3197 6430</a></p></div>
-      <div><div class="footer-label">Redes</div><div class="footer-redes"><a href="https://www.linkedin.com/company/sudaminsas/" class="footer-red" rel="noopener">LinkedIn ↗</a><a href="https://www.facebook.com/sudaminsas/" class="footer-red" rel="noopener">Facebook ↗</a><a href="https://www.instagram.com/sudaminsas/" class="footer-red" rel="noopener">Instagram ↗</a></div></div>
+      <div><div class="footer-label">Redes</div><div class="footer-redes"><a href="https://www.linkedin.com/company/sudaminsas/" class="footer-red" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.facebook.com/sudaminsas/" class="footer-red" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.instagram.com/sudaminsas/" class="footer-red" rel="noopener noreferrer">Instagram ↗</a></div></div>
     </div>
     <div class="footer-bottom">
       <span class="footer-copy">© 2026 Sudamin S.A.S.</span>
