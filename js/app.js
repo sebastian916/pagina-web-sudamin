@@ -145,6 +145,11 @@
         }
         catch (_) {  }
     }
+    /* Para activar Google Tag Manager / GA4 hay que añadir sus orígenes a la
+       CSP en los TRES lugares (vercel.json, .htaccess y el <meta> de cada .html):
+         script-src             https://www.googletagmanager.com
+         img-src / connect-src  https://*.google-analytics.com https://*.googletagmanager.com
+       Sin esos orígenes, la CSP bloquea el script y las balizas. Analítica NO activa. */
     function cargarAnalitica() {
         if (!ANALITICA_ID) {
             return;

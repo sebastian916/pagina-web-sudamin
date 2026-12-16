@@ -33,7 +33,7 @@
         { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
         { "key": "X-Permitted-Cross-Domain-Policies", "value": "none" },
         { "key": "Reporting-Endpoints", "value": "csp-endpoint=\"https://www.sudamin.com.co/api/csp-report\"" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; report-to csp-endpoint; upgrade-insecure-requests" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; style-src-elem 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; report-to csp-endpoint; upgrade-insecure-requests" }
       ]
     },
     {

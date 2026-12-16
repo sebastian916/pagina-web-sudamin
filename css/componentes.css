@@ -547,3 +547,14 @@
 .lang-btn.is-active{background:var(--naranja);border-color:var(--naranja);color:#fff}
 .lang-switch--mobile{display:flex;align-self:flex-start;margin:4px 0 14px}
 @media (max-width:1100px){.lang-switch:not(.lang-switch--mobile){display:none}}
+
+.foto-banda--equipo-internacional{--img:url('/assets/fotos/equipo-internacional.webp')}
+.foto-banda--montaje-contenedor{--img:url('/assets/fotos/montaje-contenedor.webp')}
+.foto-banda--instalacion-ladrillo{--img:url('/assets/fotos/instalacion-ladrillo.webp')}
+.foto-banda--demolicion-brokk{--img:url('/assets/fotos/demolicion-brokk.webp')}
+.tinta{color:var(--tinta)}
+.apl-nota{margin-top:1.5rem;color:var(--tinta-2)}
+.mt-13{margin-top:1.3rem}
+.mt-16{margin-top:1.6rem}
+.mt-19{margin-top:1.9rem}
+.mt-20{margin-top:2rem}
