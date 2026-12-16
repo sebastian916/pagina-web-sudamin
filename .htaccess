@@ -39,7 +39,8 @@
   RedirectMatch 301 ^/contacto\.html$ /contacto
   RedirectMatch 301 ^/nosotros\.html$ /empresa/nosotros.html
   RedirectMatch 301 ^/representadas\.html$ /empresa/representadas.html
-  RedirectMatch 301 ^/preguntas-frecuentes\.html$ /soporte/preguntas-frecuentes.html
+  RedirectMatch 301 ^/preguntas-frecuentes\.html$ /soporte/preguntas-frecuentes
+  RedirectMatch 301 ^/soporte/preguntas-frecuentes\.html$ /soporte/preguntas-frecuentes
   RedirectMatch 301 ^/politica-de-datos\.html$ /legal/politica-de-datos.html
   RedirectMatch 301 ^/terminos\.html$ /legal/terminos.html
   RedirectMatch 301 ^/no-conformados\.html$ /productos/no-conformados.html
