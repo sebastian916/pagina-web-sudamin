@@ -67,7 +67,7 @@
         });
     });
     
-    const CORREO = 'contato@sudamin.com.co';
+    const CORREO = 'comercial@sudamin.com.co';
     const LINEAS = {
         'no-conformados': 'Refractarios no conformados',
         'concretos-refractarios': 'Concretos refractarios (SUCRAX / SUCAST)',

@@ -62,7 +62,7 @@
      Sitio estático: la solicitud se envía por el cliente de correo del
      usuario (mailto). Honeypot contra bots y validación nativa. La
      validación en servidor llega con el endpoint (docs/pendientes.md). */
-  const CORREO = 'contato@sudamin.com.co';
+  const CORREO = 'comercial@sudamin.com.co';
   const LINEAS: { [k: string]: string } = {
     'no-conformados': 'Refractarios no conformados',
     'concretos-refractarios': 'Concretos refractarios (SUCRAX / SUCAST)',
