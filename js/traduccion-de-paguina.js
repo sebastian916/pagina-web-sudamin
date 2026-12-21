@@ -35,7 +35,6 @@
 "Servicios": "Serviços",
 "Sudamin — inicio": "Sudamin — início",
 "Menú": "Menu",
-"Volver arriba": "Voltar ao topo",
 "Navegación principal": "Navegação principal",
 "Navegación secundaria": "Navegação secundária",
 

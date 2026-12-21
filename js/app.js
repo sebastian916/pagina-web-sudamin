@@ -33,26 +33,15 @@
     }
     
     const head = document.querySelector('.site-header');
-    const topBtn = document.getElementById('top-btn');
     function onScroll() {
         const y = window.scrollY || window.pageYOffset;
         if (head) {
             head.classList.toggle('scrolled', y > 8);
         }
-        if (topBtn) {
-            topBtn.classList.toggle('show', y > 600);
-        }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    
-    if (topBtn) {
-        topBtn.addEventListener('click', function () {
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-        });
-    }
-    
+
     const triggers = document.querySelectorAll('.acc-trigger');
     triggers.forEach(function (btn) {
         const id = btn.getAttribute('aria-controls');

@@ -28,22 +28,12 @@
 
   /* --- Sombra de cabecera al hacer scroll --- */
   const head = document.querySelector<HTMLElement>('.site-header');
-  const topBtn = document.getElementById('top-btn');
   function onScroll(): void {
     const y = window.scrollY || window.pageYOffset;
     if (head) { head.classList.toggle('scrolled', y > 8); }
-    if (topBtn) { topBtn.classList.toggle('show', y > 600); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* --- Volver arriba --- */
-  if (topBtn) {
-    topBtn.addEventListener('click', function () {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    });
-  }
 
   /* --- Acordeón de servicios (accesible) --- */
   const triggers = document.querySelectorAll<HTMLButtonElement>('.acc-trigger');
